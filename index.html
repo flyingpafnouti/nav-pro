@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulateur d'interception — Navigation Proportionnelle</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ Panneau latéral des paramètres ============ -->
+    <aside class="sidebar">
+      <header class="sidebar-head">
+        <h1>Navigation Proportionnelle</h1>
+        <p class="subtitle">Simulateur d'interception 2D</p>
+      </header>
+
+      <div class="controls-buttons">
+        <button id="btn-start" class="btn btn-primary">▶ Lancer</button>
+        <button id="btn-pause" class="btn">⏸ Pause</button>
+        <button id="btn-resume" class="btn">⏵ Reprendre</button>
+        <button id="btn-reset" class="btn">↺ Réinitialiser</button>
+        <button id="btn-newtarget" class="btn">🎲 Nouvelle cible</button>
+        <button id="btn-replay" class="btn">⟲ Rejouer</button>
+      </div>
+
+      <div id="panel-controls" class="panel-controls"><!-- généré par ui.js --></div>
+
+      <div class="section">
+        <h3>Affichage</h3>
+        <label class="toggle"><input type="checkbox" id="tg-trails" /> Trajectoires</label>
+        <label class="toggle"><input type="checkbox" id="tg-velocity" /> Vecteurs vitesse</label>
+        <label class="toggle"><input type="checkbox" id="tg-los" /> Ligne de visée (LOS)</label>
+        <label class="toggle"><input type="checkbox" id="tg-accel" /> Accélération commandée</label>
+        <label class="toggle"><input type="checkbox" id="tg-intercept" /> Point d'interception</label>
+        <label class="toggle"><input type="checkbox" id="tg-grid" /> Grille</label>
+      </div>
+    </aside>
+
+    <!-- ============ Zone principale ============ -->
+    <main class="main">
+      <div class="topbar">
+        <div id="status-badge" class="status-badge idle">Prêt</div>
+        <div class="legend">
+          <span class="dot target"></span> Cible
+          <span class="dot interceptor"></span> Intercepteur
+          <span class="dot los"></span> LOS
+          <span class="dot intercept"></span> Point d'interception
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="sim-canvas"></canvas>
+      </div>
+
+      <!-- Bandeau de télémétrie en temps réel -->
+      <div class="telemetry">
+        <div class="ro"><span>Temps</span><b id="ro-time">0.00 s</b></div>
+        <div class="ro"><span>Distance</span><b id="ro-range">0 u</b></div>
+        <div class="ro"><span>V. fermeture</span><b id="ro-closing">0 u/s</b></div>
+        <div class="ro"><span>Angle LOS (λ)</span><b id="ro-los">0 °</b></div>
+        <div class="ro"><span>Vitesse LOS (λ̇)</span><b id="ro-losrate">0 °/s</b></div>
+        <div class="ro"><span>Accél. commandée</span><b id="ro-accelcmd">0 u/s²</b></div>
+        <div class="ro"><span>Accél. appliquée</span><b id="ro-accelapp">0 u/s²</b></div>
+        <div class="ro"><span>V. cible</span><b id="ro-vtarget">0 u/s</b></div>
+        <div class="ro"><span>V. intercepteur</span><b id="ro-vinterceptor">0 u/s</b></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Ordre de chargement = ordre des dépendances (scripts classiques). -->
+  <script src="js/vector.js"></script>
+  <script src="js/guidance.js"></script>
+  <script src="js/drones.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
